@@ -6,7 +6,7 @@ set -euo pipefail
 
 ELYRA_VERSION="${ELYRA_VERSION:-4.1.1}"
 ARBALISTER_VERSION="${ARBALISTER_VERSION:-0.2.1}"
-JUPYTERLAB_VERSION="${JUPYTERLAB_VERSION:-4.5.8}"
+JUPYTERLAB_VERSION="${JUPYTERLAB_VERSION:-4.5.11}"
 
 # Onyxia images ship Python under /opt/python (see images-datascience).
 export PATH="/opt/python/bin:${PATH}"

@@ -37,40 +37,40 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@codemirror/autocomplete": "^6.20.0",
-    "@codemirror/language": "^6.11.0",
-    "@codemirror/lint": "^6.9.0",
-    "@jupyterlab/application": "~4.4.10",
-    "@jupyterlab/apputils": "~4.4.8",
-    "@jupyterlab/cells": "~4.4.10",
-    "@jupyterlab/codemirror": "~4.4.10",
-    "@jupyterlab/coreutils": "~6.4.10",
-    "@jupyterlab/docregistry": "~4.4.10",
-    "@jupyterlab/notebook": "~4.4.10",
-    "@lezer/highlight": "^1.2.0",
-    "@making-sense/antlr4ng": "^3.0.4",
-    "@making-sense/vtl-2-1-antlr-tools-ts": "^1.0.5"
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/lint": "^6.9.8",
+    "@jupyterlab/application": "~4.5.11",
+    "@jupyterlab/apputils": "~4.6.11",
+    "@jupyterlab/cells": "~4.5.11",
+    "@jupyterlab/codemirror": "~4.5.11",
+    "@jupyterlab/coreutils": "~6.5.11",
+    "@jupyterlab/docregistry": "~4.5.11",
+    "@jupyterlab/notebook": "~4.5.11",
+    "@lezer/highlight": "^1.2.5",
+    "@making-sense/antlr4ng": "^3.0.17",
+    "@making-sense/vtl-2-1-antlr-tools-ts": "^1.1.0"
   },
   "devDependencies": {
-    "@jupyterlab/builder": "~4.4.10",
+    "@jupyterlab/builder": "~4.5.11",
     "npm-run-all": "^4.1.5",
-    "rimraf": "^6.0.0",
-    "typescript": "~5.8.0",
-    "vitest": "^3.2.4"
+    "rimraf": "^6.1.5",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.7"
   },
   "engines": {
     "node": ">=22 <23"
   },
   "resolutions": {
-    "webpack": "5.106.2",
-    "@jupyterlab/application": "4.4.10",
-    "@jupyterlab/apputils": "4.4.8",
-    "@jupyterlab/cells": "4.4.10",
-    "@jupyterlab/codemirror": "4.4.10",
-    "@jupyterlab/coreutils": "6.4.10",
-    "@jupyterlab/docregistry": "4.4.10",
-    "@jupyterlab/notebook": "4.4.10",
-    "@jupyterlab/builder": "4.4.10"
+    "webpack": "5.113.0",
+    "@jupyterlab/application": "4.5.11",
+    "@jupyterlab/apputils": "4.6.11",
+    "@jupyterlab/cells": "4.5.11",
+    "@jupyterlab/codemirror": "4.5.11",
+    "@jupyterlab/coreutils": "6.5.11",
+    "@jupyterlab/docregistry": "4.5.11",
+    "@jupyterlab/notebook": "4.5.11",
+    "@jupyterlab/builder": "4.5.11"
   },
   "jupyterlab": {
     "extension": true,

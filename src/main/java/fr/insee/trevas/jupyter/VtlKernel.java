@@ -16,7 +16,7 @@ import io.github.spencerpark.jupyter.kernel.KernelConnectionProperties;
 import io.github.spencerpark.jupyter.kernel.LanguageInfo;
 import io.github.spencerpark.jupyter.kernel.display.DisplayData;
 import io.github.spencerpark.jupyter.kernel.display.mime.MIMEType;
-import io.sdmx.api.io.ReadableDataLocation;
+import io.sdmx.api.io.IReadableDataLocation;
 import io.sdmx.utils.core.io.ReadableDataLocationTmp;
 import org.apache.spark.sql.SparkSession;
 
@@ -203,7 +203,7 @@ public class VtlKernel extends BaseKernel {
 
 	public static void runSDMXPreview(String path) throws Exception {
 		ensureEngineReady();
-		ReadableDataLocation rdl = new ReadableDataLocationTmp(path);
+		IReadableDataLocation rdl = new ReadableDataLocationTmp(path);
 
 		SDMXVTLWorkflow sdmxVtlWorkflow = new SDMXVTLWorkflow(engine, rdl, Map.of());
 
@@ -256,7 +256,7 @@ public class VtlKernel extends BaseKernel {
 													structure);
 										}));
 
-		ReadableDataLocation rdl = new ReadableDataLocationTmp(path);
+		IReadableDataLocation rdl = new ReadableDataLocationTmp(path);
 		SDMXVTLWorkflow sdmxVtlWorkflow = new SDMXVTLWorkflow(engine, rdl, inputs);
 		clearWorkflowBindings();
 		Map<String, PersistentDataset> results = sdmxVtlWorkflow.run();
@@ -282,7 +282,7 @@ public class VtlKernel extends BaseKernel {
 
 	public static void getTransformationsVTL(String path) throws Exception {
 		ensureEngineReady();
-		ReadableDataLocation rdl = new ReadableDataLocationTmp(path);
+		IReadableDataLocation rdl = new ReadableDataLocationTmp(path);
 		SDMXVTLWorkflow sdmxVtlWorkflow = new SDMXVTLWorkflow(engine, rdl, Map.of());
 		String vtl = sdmxVtlWorkflow.getTransformationsVTL();
 
@@ -291,7 +291,7 @@ public class VtlKernel extends BaseKernel {
 
 	public static void getRulesetsVTL(String path) throws Exception {
 		ensureEngineReady();
-		ReadableDataLocation rdl = new ReadableDataLocationTmp(path);
+		IReadableDataLocation rdl = new ReadableDataLocationTmp(path);
 		SDMXVTLWorkflow sdmxVtlWorkflow = new SDMXVTLWorkflow(engine, rdl, Map.of());
 		String dprs = sdmxVtlWorkflow.getRulesetsVTL();
 

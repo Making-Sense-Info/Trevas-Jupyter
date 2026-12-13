@@ -38,7 +38,7 @@ COPY --from=kernel-build /build/target/appassembler/repo/fr/insee/trevas/vtl-par
 USER root
 
 # JupyterLab extensions — Elyra (pipelines) + Arbalister (Parquet/CSV viewer).
-ARG JUPYTERLAB_VERSION=4.5.8
+ARG JUPYTERLAB_VERSION=4.5.11
 ARG ELYRA_VERSION=4.1.1
 ARG ARBALISTER_VERSION=0.2.1
 COPY docker/install-jupyter-extensions.sh /opt/install-jupyter-extensions.sh
