@@ -8,7 +8,7 @@
     <description>Jupyter notebook providing VTL support through Trevas engine</description>
     <artifactId>trevas-jupyter</artifactId>
     <groupId>fr.insee</groupId>
-    <version>1.5.0</version>
+    <version>1.6.0</version>
 
     <licenses>
         <license>
@@ -21,7 +21,11 @@
         <jdk.version>17</jdk.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <trevas.version>2.8.0</trevas.version>
-        <spark.version>3.5.10</spark.version>
+        <spark.version>4.3.0</spark.version>
+        <scala.binary.version>2.13</scala.binary.version>
+        <scala.version>2.13.18</scala.version>
+        <hadoop.version>3.4.1</hadoop.version>
+        <antlr4.runtime.version>4.13.2</antlr4.runtime.version>
         <spotless.version>3.12.0</spotless.version>
     </properties>
 
@@ -29,10 +33,6 @@
         <repository>
             <id>ossrh</id>
             <url>https://oss.sonatype.org/content/groups/public/</url>
-        </repository>
-        <repository>
-            <id>SparkPackagesRepo</id>
-            <url>https://repos.spark-packages.org/</url>
         </repository>
         <repository>
             <id>Github</id>
@@ -45,9 +45,9 @@
 
     <dependencies>
         <dependency>
-            <groupId>saurfang</groupId>
-            <artifactId>spark-sas7bdat</artifactId>
-            <version>3.0.0-s_2.12</version>
+            <groupId>info.making-sense</groupId>
+            <artifactId>spark-sas7bdat_${scala.binary.version}</artifactId>
+            <version>4.0.1</version>
             <exclusions>
                 <exclusion>
                     <groupId>org.scala-lang</groupId>
@@ -58,19 +58,27 @@
                     <artifactId>slf4j-api</artifactId>
                 </exclusion>
                 <exclusion>
+                    <groupId>org.slf4j</groupId>
+                    <artifactId>slf4j-reload4j</artifactId>
+                </exclusion>
+                <exclusion>
                     <groupId>org.apache.logging.log4j</groupId>
                     <artifactId>log4j-api</artifactId>
                 </exclusion>
                 <exclusion>
                     <groupId>org.apache.logging.log4j</groupId>
-                    <artifactId>log4j-api-scala_2.12</artifactId>
+                    <artifactId>log4j-api-scala_${scala.binary.version}</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.apache.spark</groupId>
+                    <artifactId>*</artifactId>
                 </exclusion>
             </exclusions>
         </dependency>
         <dependency>
             <groupId>org.scala-lang</groupId>
             <artifactId>scala-library</artifactId>
-            <version>2.12.21</version>
+            <version>${scala.version}</version>
         </dependency>
         <dependency>
             <groupId>fr.insee.trevas</groupId>
@@ -79,7 +87,7 @@
         </dependency>
         <dependency>
             <groupId>fr.insee.trevas</groupId>
-            <artifactId>vtl-spark</artifactId>
+            <artifactId>vtl-spark4</artifactId>
             <version>${trevas.version}</version>
         </dependency>
         <dependency>
@@ -87,16 +95,16 @@
             <artifactId>vtl-sdmx</artifactId>
             <version>${trevas.version}</version>
         </dependency>
+        <!-- Spark 4 SQL + Fusion SDMX VTL lexer (ATN v4). -->
+        <dependency>
+            <groupId>org.antlr</groupId>
+            <artifactId>antlr4-runtime</artifactId>
+            <version>${antlr4.runtime.version}</version>
+        </dependency>
         <dependency>
             <groupId>com.fasterxml.woodstox</groupId>
             <artifactId>woodstox-core</artifactId>
             <version>6.7.0</version>
-        </dependency>
-
-        <dependency>
-            <groupId>com.fasterxml.jackson.core</groupId>
-            <artifactId>jackson-databind</artifactId>
-            <version>2.15.4</version>
         </dependency>
 
         <dependency>
@@ -113,25 +121,25 @@
 
         <dependency>
             <groupId>org.apache.spark</groupId>
-            <artifactId>spark-kubernetes_2.12</artifactId>
+            <artifactId>spark-kubernetes_${scala.binary.version}</artifactId>
             <version>${spark.version}</version>
         </dependency>
 
         <dependency>
             <groupId>org.apache.spark</groupId>
-            <artifactId>spark-hadoop-cloud_2.12</artifactId>
+            <artifactId>spark-hadoop-cloud_${scala.binary.version}</artifactId>
             <version>${spark.version}</version>
         </dependency>
 
         <dependency>
             <groupId>org.apache.hadoop</groupId>
             <artifactId>hadoop-aws</artifactId>
-            <version>3.3.4</version>
+            <version>${hadoop.version}</version>
         </dependency>
         <dependency>
             <groupId>org.apache.hadoop</groupId>
             <artifactId>hadoop-client</artifactId>
-            <version>3.3.4</version>
+            <version>${hadoop.version}</version>
             <exclusions>
                 <exclusion>
                     <groupId>com.fasterxml.woodstox</groupId>
@@ -179,7 +187,13 @@
                 </executions>
                 <configuration>
                     <extraJvmArguments>
+                        --add-opens=java.base/java.lang=ALL-UNNAMED
+                        --add-opens=java.base/java.lang.invoke=ALL-UNNAMED
+                        --add-opens=java.base/java.nio=ALL-UNNAMED
+                        --add-opens=java.base/java.util=ALL-UNNAMED
+                        --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
                         --add-opens=java.base/sun.nio.ch=ALL-UNNAMED
+                        --add-exports=java.base/sun.nio.ch=ALL-UNNAMED
                         -Dlog.level=WARN
                     </extraJvmArguments>
                     <programs>
@@ -284,7 +298,15 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.6</version>
                 <configuration>
-                    <argLine>--add-exports java.base/sun.nio.ch=ALL-UNNAMED</argLine>
+                    <argLine>
+                        --add-opens=java.base/java.lang=ALL-UNNAMED
+                        --add-opens=java.base/java.lang.invoke=ALL-UNNAMED
+                        --add-opens=java.base/java.nio=ALL-UNNAMED
+                        --add-opens=java.base/java.util=ALL-UNNAMED
+                        --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+                        --add-opens=java.base/sun.nio.ch=ALL-UNNAMED
+                        --add-exports=java.base/sun.nio.ch=ALL-UNNAMED
+                    </argLine>
                 </configuration>
             </plugin>
         </plugins>

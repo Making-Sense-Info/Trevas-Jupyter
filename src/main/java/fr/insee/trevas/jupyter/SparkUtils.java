@@ -19,7 +19,7 @@ public class SparkUtils {
 	public static VtlScriptEngine buildSparkEngine(SparkSession spark) {
 		ScriptEngineManager mgr = new ScriptEngineManager();
 		ScriptEngine engine = mgr.getEngineByExtension("vtl");
-		engine.put("$vtl.engine.processing_engine_names", "spark");
+		engine.put("$vtl.engine.processing_engine_names", "spark4");
 		engine.put("$vtl.spark.session", spark);
 		return (VtlScriptEngine) engine;
 	}
@@ -40,10 +40,11 @@ public class SparkUtils {
 							"spark.jars",
 							String.join(
 									",",
-									"/vtl-spark.jar",
+									"/vtl-spark4.jar",
 									"/vtl-model.jar",
 									"/vtl-parser.jar",
-									"/vtl-engine.jar"));
+									"/vtl-engine.jar",
+									"/vtl-antlr.jar"));
 				}
 			} else {
 				sparkBuilder.master("local");
@@ -171,7 +172,7 @@ public class SparkUtils {
 		try {
 			dataset =
 					spark.read()
-							.format("com.github.saurfang.sas.spark")
+							.format("info.makingsense.sas.spark")
 							.load(Utils.resolveDataLocation(path));
 		} catch (Exception e) {
 			throw new Exception(e);

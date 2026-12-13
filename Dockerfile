@@ -21,7 +21,7 @@ RUN chmod +x docker/build-jvm-basekernel-compat.sh mvnw \
 	fi \
 	&& rm -rf target/appassembler/repo/io/github/spencerpark/jupyter-jvm-basekernel/2.3.0
 
-FROM inseefrlab/onyxia-jupyter-pyspark:py3.13.8-spark3.5.7-2025.11.03
+FROM inseefrlab/onyxia-jupyter-pyspark:py3.13.15-spark4.3.0-2026.12.13
 
 # Allows the kernel to load the Spark and Hadoop config.
 ENV CLASSPATH_PREFIX="/opt/hadoop/etc/hadoop:/opt/spark/conf"
@@ -30,7 +30,8 @@ ENV PATH="/opt/python/bin:${PATH}"
 COPY --from=kernel-build /build/target/appassembler/ /usr/local/share/jupyter/kernels/trevas/
 COPY kernel.json /usr/local/share/jupyter/kernels/trevas/
 
-COPY --from=kernel-build /build/target/appassembler/repo/fr/insee/trevas/vtl-spark/*/vtl-spark-*.jar /vtl-spark.jar
+COPY --from=kernel-build /build/target/appassembler/repo/fr/insee/trevas/vtl-spark4/*/vtl-spark4-*.jar /vtl-spark4.jar
+COPY --from=kernel-build /build/target/appassembler/repo/fr/insee/trevas/vtl-antlr/*/vtl-antlr-*.jar /vtl-antlr.jar
 COPY --from=kernel-build /build/target/appassembler/repo/fr/insee/trevas/vtl-model/*/vtl-model-*.jar /vtl-model.jar
 COPY --from=kernel-build /build/target/appassembler/repo/fr/insee/trevas/vtl-engine/*/vtl-engine-*.jar /vtl-engine.jar
 COPY --from=kernel-build /build/target/appassembler/repo/fr/insee/trevas/vtl-parser/*/vtl-parser-*.jar /vtl-parser.jar

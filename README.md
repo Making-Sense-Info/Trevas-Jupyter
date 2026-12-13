@@ -15,7 +15,7 @@ TODO
 
 ### With Docker
 
-The image includes the **Trevas VTL kernel**, **jupyterlab-vtl-2-1** (editor: highlighting, lint, autocomplete), **Elyra 4.1.1** (pipelines) and **[Arbalister](https://github.com/QuantStack/Arbalister)** 0.2.1 (Parquet/CSV viewer). JupyterLab is upgraded to **4.5.x** during the image build because Arbalister requires `>= 4.5.0` (the Onyxia base image ships 4.4.x).
+The image is based on Onyxia **Spark 4.3** (`vtl-spark4`) and includes the **Trevas VTL kernel**, **jupyterlab-vtl-2-1** (editor: highlighting, lint, autocomplete), **Elyra 4.1.1** (pipelines) and **[Arbalister](https://github.com/QuantStack/Arbalister)** 0.2.1 (Parquet/CSV viewer). JupyterLab is upgraded to **4.5.x** during the image build because Arbalister requires `>= 4.5.0` (the Onyxia base image ships 4.4.x).
 
 Build locally (requires **Node.js 22**, **Docker** — Maven/Java build runs inside Docker):
 
