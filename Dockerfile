@@ -9,8 +9,7 @@
 
 FROM eclipse-temurin:17-jdk AS kernel-build
 WORKDIR /build
-RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates \
-	&& rm -rf /var/lib/apt/lists/*
+# curl/ca-certificates already present on eclipse-temurin; skip apt (flaky mirrors in CI).
 COPY . .
 RUN chmod +x docker/build-jvm-basekernel-compat.sh mvnw \
 	&& if [ ! -f target/appassembler/bin/trevas ]; then \
